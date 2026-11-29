@@ -1,0 +1,23 @@
+e-MESYUARAT SKBJ 2026 — Pakej Android / PWA
+
+KANDUNGAN
+- index.html: aplikasi
+- manifest.webmanifest: tetapan pemasangan ke skrin utama
+- sw.js: cache untuk penggunaan luar talian selepas lawatan pertama
+- icons/: ikon aplikasi
+
+PENTING
+Untuk pemasangan seperti aplikasi Android (butang Install / Add to Home screen) dan penggunaan luar talian,
+fail ini perlu diterbitkan pada alamat HTTPS. Membuka index.html terus dari fail telefon boleh digunakan
+untuk mencuba, tetapi pemasangan PWA dan service worker tidak akan berfungsi melalui file://.
+
+LANGKAH RINGKAS
+1. Ekstrak semua kandungan ZIP.
+2. Muat naik semua fail dan folder ke satu laman HTTPS statik (contohnya GitHub Pages).
+3. Buka alamat HTTPS tersebut menggunakan Google Chrome pada Android.
+4. Tekan menu tiga titik Chrome > "Pasang aplikasi" atau "Tambah pada skrin utama".
+5. Buka ikon e-Mesyuarat SKBJ dari skrin utama.
+
+PENYIMPANAN
+Rekod disimpan dalam storan pelayar pada peranti. Data tidak disegerakkan secara automatik antara telefon.
+Gunakan fungsi Sandaran Data dalam aplikasi secara berkala. Jangan padam data laman/pelayar sebelum membuat sandaran.

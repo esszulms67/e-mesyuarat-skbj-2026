@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#651d32">
+<title>e-MESYUARAT SKBJ 2026</title>
+<style>
+:root{--maroon:#651d32;--maroon2:#842b46;--gold:#d7b56d;--bg:#f5f2f0;--ink:#282326;--muted:#70666a;--line:#e8dfe2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,var(--maroon),#3f1423);color:white;padding:24px 18px 22px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1000px;margin:auto}header .eyebrow{font-size:12px;letter-spacing:2px;color:#f0dcae;font-weight:700}h1{margin:5px 0 2px;font-size:clamp(24px,5vw,36px)}header p{margin:0;color:#f3e8eb}
+main{max-width:1000px;margin:18px auto;padding:0 14px 40px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button,.filebtn{border:0;border-radius:10px;padding:10px 14px;font:600 14px system-ui;cursor:pointer;background:var(--maroon);color:white}
+button.secondary,.filebtn.secondary{background:#eee7e9;color:var(--maroon);border:1px solid #dfd1d6}
+button.gold{background:#9b762e;color:white}button.danger{background:#a43b3b}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #30101a0a}
+h2{font-size:19px;margin:0 0 12px;color:var(--maroon)}h3{font-size:16px;margin:0 0 5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:650;font-size:13px;margin:0 0 5px;color:#574b50}
+input,select,textarea{width:100%;border:1px solid #d9cdd1;border-radius:9px;padding:11px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:95px;resize:vertical}.full{grid-column:1/-1}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0;background:#fff}
+.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{display:inline-block;background:#f3e8ec;color:var(--maroon);font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;margin-bottom:5px}
+.meta{font-size:12px;color:var(--muted)}.empty{color:var(--muted);padding:18px;text-align:center;background:#faf8f8;border-radius:10px}
+.small{font-size:12px;color:var(--muted)}.notice{background:#fff7e5;border:1px solid #f0dfb8;padding:11px;border-radius:10px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:#f5f2f0;overflow:auto;padding:18px}
+.overlay.active{display:block}.present-head{max-width:950px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:3px solid var(--gold);padding:10px 0 16px}.present-head h2{margin:4px 0}.present-body{max-width:950px;min-height:55vh;margin:28px auto;background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,48px);box-shadow:0 8px 30px #30101a12}.present-body h1{color:var(--maroon);font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0 18px}.present-section{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.present-section p{font-size:clamp(16px,2.3vw,21px);white-space:pre-wrap}.present-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px;color:var(--muted);font-size:14px}.present-nav{max-width:950px;margin:0 auto;display:flex;justify-content:space-between;gap:10px}.report-wrap{max-width:900px;margin:0 auto}.report-actions{display:flex;justify-content:space-between;margin-bottom:12px}.report-paper{background:white;padding:28px;border-radius:12px}.report-paper h1{text-align:center;font-size:24px;color:var(--maroon)}.report-paper .sub{text-align:center;margin-bottom:22px}.report-row{padding:13px 0;border-bottom:1px solid var(--line);break-inside:avoid}.report-row h3{color:var(--maroon)}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.status{font-weight:700}.status.selesai{color:#26734d}.status.dalam{color:#946b14}.status.belum{color:#9b3b3b}
+@media print{body.print-report *{visibility:hidden!important}body.print-report #report,body.print-report #report *{visibility:visible!important}body.print-report #report{display:block!important;position:absolute;inset:0;background:white;padding:0;overflow:visible}.report-actions{display:none!important}.report-paper{padding:0!important;border-radius:0!important}body.print-report header,body.print-report main>*:not(#report){display:none!important}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:14px}.itemtop{display:block}}
+@media print{body{background:white}header{background:white!important;color:#222;border-bottom:2px solid #777;padding:10px 0}header p,header .eyebrow{color:#333}main{max-width:none;margin:0;padding:0}.toolbar,.formcard,.itemactions,.notice,.no-print,footer{display:none!important}.card,.item{box-shadow:none;border:0;padding:8px 0}.item{border-bottom:1px solid #ccc;break-inside:avoid}h2{color:#222}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#651d32">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon-192.png">
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">SEKOLAH KEBANGSAAN BUKIT JEROK</div>
+<h1>e-MESYUARAT SKBJ 2026</h1>
+<p>Mesyuarat Guru Akhir Tahun • 30 November 2026 • Dewan Aula Lestari</p>
+</div></header>
+<main>
+<div class="toolbar no-print">
+<button onclick="window.print()">Cetak / Simpan PDF</button>
+<button class="gold" onclick="openPresentation()">Mod Pembentangan</button>
+<button class="secondary" onclick="openReport()">Laporan Keputusan</button>
+<button class="secondary" onclick="exportData()">Sandaran Data</button>
+<label class="filebtn secondary">Pulihkan Data<input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="importData(event)"></label>
+<button class="secondary" onclick="resetAll()">Kosongkan Semua</button>
+</div>
+<div class="notice no-print"><b>Makluman penyimpanan:</b> Rekod disimpan dalam storan pelayar pada peranti ini. Data tidak dihantar ke pelayan. Gunakan <b>Sandaran Data</b> secara berkala, terutama sebelum menukar telefon atau memadam data pelayar.</div>
+
+<section class="card">
+<h2>Maklumat Mesyuarat</h2>
+<div class="grid">
+<div><label for="meetingTitle">Tajuk mesyuarat</label><input id="meetingTitle" value="Mesyuarat Guru Akhir Tahun 2026"></div>
+<div><label for="meetingDate">Tarikh</label><input id="meetingDate" value="30 November 2026"></div>
+<div><label for="meetingTime">Masa</label><input id="meetingTime" value="8.00 pagi"></div>
+<div><label for="meetingVenue">Tempat</label><input id="meetingVenue" value="Dewan Aula Lestari"></div>
+</div>
+<div class="actions no-print"><button onclick="saveMeeting()">Simpan Maklumat</button></div>
+</section>
+
+<section class="card formcard">
+<h2 id="formHeading">Tambah Perkara Mesyuarat</h2>
+<div class="grid">
+<div><label for="category">Kategori</label><select id="category">
+<option>Ucapan dan Amanat Guru Besar</option><option>Agenda Mesyuarat</option><option>Perkara Berbangkit</option><option>Kurikulum</option><option>Hal Ehwal Murid (HEM)</option><option>Kokurikulum</option><option>Prasekolah</option><option>Pengurusan Guru dan AKP</option><option>Kewangan dan Aset</option><option>Infrastruktur dan Keselamatan</option><option>APC</option><option>Persediaan 2027</option><option>Hal-hal Lain</option>
+</select></div>
+<div><label for="priority">Keutamaan</label><select id="priority"><option>Biasa</option><option>Penting</option><option>Perlu tindakan segera</option></select></div>
+<div class="full"><label for="topic">Perkara / tajuk</label><input id="topic" placeholder="Contoh: Analisis Matriks Pembelajaran Tahun 4"></div>
+<div class="full"><label for="details">Isi yang hendak disampaikan / dibincangkan</label><textarea id="details" placeholder="Catat fakta, isu, pencapaian, cadangan atau perkara yang perlu ditegaskan..."></textarea></div>
+<div class="full"><label for="decision">Keputusan / ketetapan mesyuarat</label><textarea id="decision" placeholder="Catat keputusan selepas dibincangkan..."></textarea></div>
+<div><label for="person">Pegawai / unit bertanggungjawab</label><input id="person" placeholder="Contoh: PK Pentadbiran / Ketua Panitia"></div>
+<div><label for="deadline">Tempoh tindakan</label><input id="deadline" placeholder="Contoh: Januari 2027"></div>
+<div><label for="status">Status tindakan</label><select id="status"><option>Belum mula</option><option>Dalam tindakan</option><option>Selesai</option></select></div>
+</div>
+<div class="actions"><button id="saveBtn" onclick="saveItem()">Tambah Perkara</button><button class="secondary" onclick="clearForm()">Kosongkan Borang</button></div>
+<input type="hidden" id="editId">
+</section>
+
+<section class="card">
+<div class="itemtop"><h2>Senarai Perkara Mesyuarat</h2><span class="small" id="count">0 perkara</span></div>
+<div class="grid no-print" style="margin-bottom:10px">
+<div><label for="filterCategory">Tapis kategori</label><select id="filterCategory" onchange="render()"><option value="">Semua kategori</option></select></div>
+<div><label for="search">Cari perkara</label><input id="search" placeholder="Taip kata kunci..." oninput="render()"></div>
+</div>
+<div id="items"></div>
+</section>
+<section id="presentation" class="overlay no-print" aria-hidden="true">
+ <div class="present-head"><div><div class="eyebrow">SK BUKIT JEROK</div><h2 id="presMeetingTitle">MESYUARAT GURU AKHIR TAHUN 2026</h2><div id="presCount" class="small"></div></div><button class="secondary" onclick="closePresentation()">Tutup ✕</button></div>
+ <div class="present-body"><span id="presCategory" class="tag"></span><h1 id="presTopic"></h1><div id="presPriority" class="meta"></div>
+ <div class="present-section"><h3>Isi perbincangan / amanat</h3><p id="presDetails"></p></div>
+ <div class="present-section"><h3>Keputusan / ketetapan</h3><p id="presDecision"></p></div>
+ <div class="present-foot"><span id="presOwner"></span><span id="presStatus"></span></div></div>
+ <div class="present-nav"><button class="secondary" onclick="presMove(-1)">← Sebelum</button><button onclick="presMove(1)">Seterusnya →</button></div>
+</section>
+<section id="report" class="overlay no-print" aria-hidden="true">
+ <div class="report-wrap">
+  <div class="report-actions"><button class="secondary" onclick="closeReport()">Kembali</button><button onclick="printReport()">Cetak / Simpan PDF</button></div>
+  <div id="reportContent" class="report-paper"></div>
+ </div>
+</section>
+<footer>SKBJ HEBAT TERBILANG • Sepakat Membina Insan Sejahtera</footer>
+</main>
+<script>
+const KEY='emesyuarat_skbj_2026_v1';
+const seed=[
+{category:'Kurikulum',priority:'Penting',topic:'Analisis Matriks Pembelajaran Tahun 4',details:'Bentangkan analisis pencapaian mengikut mata pelajaran, kenal pasti kemahiran yang belum dikuasai dan murid yang memerlukan intervensi.',decision:'Sediakan senarai murid sasaran dan pelan intervensi bagi persediaan Tahun 5 sesi 2027.',person:'PK Pentadbiran / Ketua Panitia',deadline:'Awal sesi 2027'},
+{category:'APC',priority:'Penting',topic:'Pemilihan calon Anugerah Perkhidmatan Cemerlang (APC) guru dan AKP',details:'Teliti prestasi, sumbangan, integriti, komitmen dan impak kepada organisasi berdasarkan kriteria serta ketetapan semasa.',decision:'Pemilihan dibuat melalui proses panel yang adil dan berasaskan bukti.',person:'Panel pemilihan APC',deadline:'Mengikut ketetapan semasa'},
+{category:'Persediaan 2027',priority:'Penting',topic:'Persediaan pengurusan sesi persekolahan 2027',details:'Semak agihan tugas, jawatankuasa, pengurusan kelas, takwim, jadual waktu dan persediaan Kurikulum Persekolahan 2027.',decision:'Setiap unit mengemukakan perancangan dan keperluan masing-masing.',person:'Semua Penolong Kanan dan Ketua Unit',deadline:'Sebelum sesi 2027 bermula'}
+];
+let data=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.items)?x:{meeting:{},items:seed.map((v,i)=>({...v,id:String(i+1)}))}}catch(e){return {meeting:{},items:seed.map((v,i)=>({...v,id:String(i+1)}))}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function saveMeeting(){data.meeting={title:val('meetingTitle'),date:val('meetingDate'),time:val('meetingTime'),venue:val('meetingVenue')};persist();alert('Maklumat mesyuarat disimpan pada peranti ini.');}
+function val(id){return document.getElementById(id).value.trim()}
+function clearForm(){['topic','details','decision','person','deadline','editId'].forEach(id=>document.getElementById(id).value='');document.getElementById('status').value='Belum mula';document.getElementById('priority').value='Biasa';document.getElementById('category').selectedIndex=0;document.getElementById('formHeading').textContent='Tambah Perkara Mesyuarat';document.getElementById('saveBtn').textContent='Tambah Perkara';}
+function saveItem(){
+ const topic=val('topic');if(!topic){alert('Sila isi perkara atau tajuk terlebih dahulu.');return}
+ const id=val('editId');const obj={id:id||String(Date.now()),category:val('category'),priority:val('priority'),topic,details:val('details'),decision:val('decision'),person:val('person'),deadline:val('deadline'),status:val('status')||'Belum mula'};
+ if(id){data.items=data.items.map(x=>x.id===id?obj:x)}else data.items.push(obj);
+ persist();clearForm();render();
+}
+function editItem(id){const x=data.items.find(a=>a.id===id);if(!x)return;['category','priority','topic','details','decision','person','deadline','status'].forEach(k=>document.getElementById(k).value=x[k]||(k==='status'?'Belum mula':''));document.getElementById('editId').value=x.id;document.getElementById('formHeading').textContent='Sunting Perkara Mesyuarat';document.getElementById('saveBtn').textContent='Simpan Perubahan';document.querySelector('.formcard').scrollIntoView({behavior:'smooth'});}
+function deleteItem(id){if(confirm('Padam perkara ini?')){data.items=data.items.filter(x=>x.id!==id);persist();render();}}
+function moveItem(id,dir){const i=data.items.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=data.items.length)return;[data.items[i],data.items[j]]=[data.items[j],data.items[i]];persist();render();}
+function render(){
+ const cats=[...new Set(data.items.map(x=>x.category))].sort();const f=document.getElementById('filterCategory');const old=f.value;f.innerHTML='<option value="">Semua kategori</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');f.value=cats.includes(old)?old:'';
+ const q=val('search').toLowerCase();const filtered=data.items.filter(x=>(!f.value||x.category===f.value)&&(!q||(x.topic+' '+x.details+' '+x.decision+' '+x.person).toLowerCase().includes(q)));
+ document.getElementById('count').textContent=filtered.length+' daripada '+data.items.length+' perkara';
+ const root=document.getElementById('items');
+ if(!filtered.length){root.innerHTML='<div class="empty">Tiada perkara ditemui. Tambah perkara melalui borang di atas.</div>';return}
+ root.innerHTML=filtered.map(x=>`<article class="item"><div class="itemtop"><div><span class="tag">${esc(x.category)}</span><h3>${esc(x.topic)}</h3><div class="meta">Keutamaan: ${esc(x.priority)}</div></div><div class="actions itemactions"><button class="secondary" onclick="moveItem('${esc(x.id)}',-1)" title="Naik">↑</button><button class="secondary" onclick="moveItem('${esc(x.id)}',1)" title="Turun">↓</button><button class="secondary" onclick="editItem('${esc(x.id)}')">Sunting</button><button class="danger" onclick="deleteItem('${esc(x.id)}')">Padam</button></div></div>${x.details?`<p><b>Isi perbincangan:</b><br>${esc(x.details).replace(/\n/g,'<br>')}</p>`:''}${x.decision?`<p><b>Keputusan:</b><br>${esc(x.decision).replace(/\n/g,'<br>')}</p>`:''}${x.person?`<div class="meta"><b>Tanggungjawab:</b> ${esc(x.person)} ${x.deadline?' • <b>Tempoh:</b> '+esc(x.deadline):''} • <b>Status:</b> ${esc(x.status||'Belum mula')}</div>`:''}</article>`).join('');
+}
+function exportData(){saveQuiet();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Sandaran_e-Mesyuarat_SKBJ_2026.json';a.click();URL.revokeObjectURL(a.href);}
+function saveQuiet(){data.meeting={title:val('meetingTitle'),date:val('meetingDate'),time:val('meetingTime'),venue:val('meetingVenue')};persist();}
+function importData(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.items))throw Error();data=x;persist();loadMeeting();render();alert('Data berjaya dipulihkan.');}catch(err){alert('Fail sandaran tidak sah atau rosak.');}e.target.value=''};r.readAsText(file);}
+
+let presIndex=0;
+function openPresentation(){
+ if(!data.items.length){alert('Belum ada perkara untuk dibentangkan.');return}
+ presIndex=0;document.getElementById('presentation').classList.add('active');
+ document.getElementById('presentation').setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';showPresentationItem();
+}
+function closePresentation(){document.getElementById('presentation').classList.remove('active');document.getElementById('presentation').setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function presMove(step){presIndex=Math.max(0,Math.min(data.items.length-1,presIndex+step));showPresentationItem();}
+function showPresentationItem(){
+ const x=data.items[presIndex],m=data.meeting||{};
+ document.getElementById('presMeetingTitle').textContent=m.title||val('meetingTitle')||'MESYUARAT SKBJ';
+ document.getElementById('presCount').textContent=`Perkara ${presIndex+1} daripada ${data.items.length}`;
+ document.getElementById('presCategory').textContent=x.category||'';
+ document.getElementById('presTopic').textContent=x.topic||'';
+ document.getElementById('presPriority').textContent='Keutamaan: '+(x.priority||'Biasa');
+ document.getElementById('presDetails').textContent=x.details||'Tiada catatan isi perbincangan.';
+ document.getElementById('presDecision').textContent=x.decision||'Keputusan belum direkodkan.';
+ document.getElementById('presOwner').textContent='Tanggungjawab: '+(x.person||'Belum ditetapkan')+(x.deadline?' • Tempoh: '+x.deadline:'');
+ document.getElementById('presStatus').textContent='Status: '+(x.status||'Belum mula');
+}
+function openReport(){
+ saveQuiet();const m=data.meeting||{};
+ const title=esc(m.title||'Mesyuarat Guru Akhir Tahun 2026');
+ const rows=data.items.map((x,i)=>`<div class="report-row"><h3>${i+1}. ${esc(x.topic)}</h3><div class="meta">${esc(x.category)} • Keutamaan: ${esc(x.priority||'Biasa')}</div><p><b>Perbincangan:</b><br>${esc(x.details||'Tiada catatan').replace(/\n/g,'<br>')}</p><p><b>Keputusan:</b><br>${esc(x.decision||'Belum direkodkan').replace(/\n/g,'<br>')}</p><div class="report-grid"><div><b>Pegawai / Unit:</b> ${esc(x.person||'Belum ditetapkan')}</div><div><b>Tempoh:</b> ${esc(x.deadline||'Belum ditetapkan')}</div><div><b>Status:</b> <span class="status ${statusClass(x.status)}">${esc(x.status||'Belum mula')}</span></div></div></div>`).join('');
+ const total=data.items.length,done=data.items.filter(x=>x.status==='Selesai').length,progress=data.items.filter(x=>x.status==='Dalam tindakan').length;
+ document.getElementById('reportContent').innerHTML=`<h1>${title}</h1><div class="sub">${esc(m.date||val('meetingDate'))} • ${esc(m.time||val('meetingTime'))} • ${esc(m.venue||val('meetingVenue'))}<br><b>SEKOLAH KEBANGSAAN BUKIT JEROK</b></div><h2>Rumusan Tindakan</h2><p>Jumlah perkara: <b>${total}</b> &nbsp;|&nbsp; Selesai: <b>${done}</b> &nbsp;|&nbsp; Dalam tindakan: <b>${progress}</b> &nbsp;|&nbsp; Belum mula: <b>${total-done-progress}</b></p><h2>Perincian Perbincangan dan Keputusan</h2>${rows||'<p>Tiada perkara direkodkan.</p>'}<p style="margin-top:30px;text-align:center;font-weight:700">SKBJ HEBAT TERBILANG<br>Sepakat Membina Insan Sejahtera</p>`;
+ document.getElementById('report').classList.add('active');document.getElementById('report').setAttribute('aria-hidden','false');
+}
+function statusClass(s){return s==='Selesai'?'selesai':s==='Dalam tindakan'?'dalam':'belum'}
+function closeReport(){document.getElementById('report').classList.remove('active');document.getElementById('report').setAttribute('aria-hidden','true');}
+function printReport(){document.body.classList.add('print-report');window.print();setTimeout(()=>document.body.classList.remove('print-report'),500);}
+document.addEventListener('keydown',e=>{if(document.getElementById('presentation').classList.contains('active')){if(e.key==='ArrowRight')presMove(1);if(e.key==='ArrowLeft')presMove(-1);if(e.key==='Escape')closePresentation();}else if(e.key==='Escape')closeReport();});
+
+function loadMeeting(){const m=data.meeting||{};if(m.title)document.getElementById('meetingTitle').value=m.title;if(m.date)document.getElementById('meetingDate').value=m.date;if(m.time)document.getElementById('meetingTime').value=m.time;if(m.venue)document.getElementById('meetingVenue').value=m.venue;}
+function resetAll(){if(confirm('Anda pasti mahu memadam SEMUA rekod mesyuarat daripada peranti ini? Pastikan sandaran dibuat dahulu.')){data={meeting:{},items:[]};persist();clearForm();render();}}
+loadMeeting();render();
+</script>
+</body></html>
